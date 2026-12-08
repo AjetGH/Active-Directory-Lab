@@ -18,8 +18,8 @@ Hands-on Windows Server and Active Directory lab, built from scratch in VMware W
 - [x] Reached the Server Manager desktop
 - [x] Renamed the server to DC01
 - [x] Set a static IP
-- [ ] Installed the AD DS role
-- [ ] Promoted the server to a domain controller
+- [x] Installed the AD DS role
+- [x] Promoted the server to a domain controller
 - [ ] Created OUs, users and security groups
 - [ ] Practised helpdesk tasks: password resets, lockouts, group changes
 - [ ] Set a password policy with Group Policy
