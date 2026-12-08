@@ -17,7 +17,7 @@ Hands-on Windows Server and Active Directory lab, built from scratch in VMware W
 - [x] Created the VM and installed Windows Server 2025
 - [x] Reached the Server Manager desktop
 - [x] Renamed the server to DC01
-- [ ] Set a static IP
+- [x] Set a static IP
 - [ ] Installed the AD DS role
 - [ ] Promoted the server to a domain controller
 - [ ] Created OUs, users and security groups
