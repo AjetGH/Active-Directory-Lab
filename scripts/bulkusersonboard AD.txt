@@ -1,0 +1,17 @@
+$users = Import-Csv "C:\Scripts\newusers.csv"
+$password = ConvertTo-SecureString "Welcome#2026Xk" -AsPlainText -Force
+foreach ($u in $users) {
+    $params = @{
+        Name = "$($u.FirstName) $($u.LastName)"
+        GivenName = $u.FirstName
+        Surname = $u.LastName
+        SamAccountName = $u.Username
+        UserPrincipalName = "$($u.Username)@ajet.lab"
+        Path = "OU=$($u.Department),DC=ajet,DC=lab"
+        AccountPassword = $password
+        ChangePasswordAtLogon = $true
+        Enabled = $true
+    }
+    New-ADUser @params
+    Add-ADGroupMember -Identity "GRP-$($u.Department)" -Members $u.Username
+}s
