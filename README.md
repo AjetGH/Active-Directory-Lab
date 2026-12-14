@@ -20,8 +20,8 @@ Hands-on Windows Server and Active Directory lab, built from scratch in VMware W
 - [x] Set a static IP
 - [x] Installed the AD DS role
 - [x] Promoted the server to a domain controller
-- [ ] Created OUs, users and security groups
-- [ ] Practised helpdesk tasks: password resets, lockouts, group changes
+- [x] Created OUs, users and security groups
+- [x] Practiced helpdesk tasks: password resets, lockouts, group changes
 - [ ] Set a password policy with Group Policy
 
 ## Troubleshooting log
