@@ -1,0 +1,1 @@
+Get-ADUser -Filter * | Where-Object { $_.SamAccountName -in "kadeyemi","sokoro","anwosu","ydanjuma","blawal","eobi","zmusa","neze" } | Select Name, Enabled

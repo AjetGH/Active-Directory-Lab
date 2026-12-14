@@ -1,0 +1,1 @@
+Get-ADGroup -Filter 'Name -like "GRP-*"' | ForEach-Object { $g = $_.Name; Get-ADGroupMember $_ | Select @{n='Group';e={$g}}, Name, SamAccountName } | Format-Table -AutoSize

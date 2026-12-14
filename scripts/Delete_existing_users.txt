@@ -1,0 +1,1 @@
+"kadeyemi","sokoro","anwosu","ydanjuma","blawal","eobi","zmusa","neze" | ForEach-Object { Get-ADUser -Filter "SamAccountName -eq '$_'" | Remove-ADUser -Confirm:$false }

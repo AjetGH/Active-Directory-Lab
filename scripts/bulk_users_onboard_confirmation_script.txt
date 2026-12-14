@@ -1,0 +1,2 @@
+Get-ADGroupMember GRP-Finance | Select Name, SamAccountName
+Get-ADGroupMember GRP-IT | Select Name, SamAccountName
