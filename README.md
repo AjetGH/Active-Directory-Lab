@@ -2,7 +2,7 @@
 
 Hands-on Windows Server and Active Directory lab, built from scratch in VMware Workstation as part of my move into Identity & Access Management.
 
-**Status:** In progress
+**Status:** Completed
 
 ## Lab environment
 | Component | Configuration |
@@ -25,8 +25,17 @@ Hands-on Windows Server and Active Directory lab, built from scratch in VMware W
 - [x] Set a password policy with Group Policy
 
 ## Troubleshooting log
-- **Installed Server Core by mistake.** The first install had no desktop because I picked the edition without "(Desktop Experience)". I deleted the VM and rebuilt it with the right edition.
-- **VM landed on the EFI boot menu.** It hadn't booted from the ISO yet. I fixed it by attaching the ISO and booting from the CD/DVD drive.
+
+| Problem | Cause | Fix |
+|---|---|---|
+| Installed Server Core with no desktop | Picked the edition without "(Desktop Experience)" during setup | Deleted the VM to free disk space and rebuilt it with Desktop Experience |
+| New VM landed on the EFI boot menu | VM hadn't booted from the Windows ISO yet | Attached the ISO and booted from the CD/DVD drive |
+| Server Manager showed no roles after promoting the server | Server Manager display was lagging after the restart | Verified the domain from PowerShell with `Get-ADDomain` |
+| User creation failed with a password policy error | Password contained part of the username, which breaks the default AD complexity rule | Chose a longer password with no name fragments, typed it in Notepad first and pasted it |
+| `net use` printed help text instead of failing a login | A space in the test password split it into an extra argument | Re-ran the command with no space in the password |
+| Several PowerShell commands failed with parsing errors | Typos: a space after a dash (`- AsPlainText`) and the wrong character (`=Filter`, `=eq`) | Copy-pasted commands and moved the script into a saved .ps1 file |
+| Bulk onboarding created users but not group memberships | The `Add-ADGroupMember` line was split across two lines | Re-added members from the CSV with a one-line command, then verified with `Get-ADGroupMember` |
+| Access review found a disabled account still in GRP-Finance | Account was created disabled after a failed password attempt | Reset the password, enabled the account and re-ran the check |
 
 ## Screenshots
 See the `screenshots/` folder.
